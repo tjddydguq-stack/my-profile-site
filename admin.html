@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>관리자 페이지 | 이미지 관리</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <style type="text/tailwindcss">
+    @theme {
+      --color-orange-500: #FF6B00;
+      --color-orange-600: #E55D00;
+      --color-dark-950: #0A0A0A;
+      --color-dark-900: #111111;
+      --color-dark-800: #1A1A1A;
+      --color-dark-700: #222222;
+      --color-dark-600: #2A2A2A;
+    }
+  </style>
+</head>
+<body class="bg-dark-950 text-white min-h-screen" style="font-family: 'Pretendard Variable', Pretendard, -apple-system, sans-serif;">
+
+  <!-- 헤더 -->
+  <header class="bg-dark-900 border-b border-dark-700 px-6 py-4">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold">이미지 관리자</h1>
+          <p class="text-xs text-gray-500">프로필 사이트 이미지를 쉽게 교체하세요</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="index.html" target="_blank" class="text-sm text-gray-400 hover:text-orange-500 transition-colors flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+          </svg>
+          사이트 보기
+        </a>
+        <button onclick="resetAllImages()" class="text-sm px-4 py-2 border border-red-500/30 text-red-400 hover:bg-red-500/10 rounded-lg transition-colors">
+          전체 초기화
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 안내 배너 -->
+  <div class="bg-orange-500/10 border-b border-orange-500/20 px-6 py-3">
+    <div class="max-w-6xl mx-auto flex items-center gap-2 text-sm text-orange-500">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      이미지를 드래그하거나 클릭해서 업로드하세요. 변경사항은 브라우저에 자동 저장됩니다.
+    </div>
+  </div>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="max-w-6xl mx-auto px-6 py-8">
+
+    <!-- 저장 상태 표시 -->
+    <div id="save-toast" class="fixed top-6 right-6 z-50 bg-green-500 text-white px-5 py-3 rounded-lg shadow-2xl transform translate-x-full transition-transform duration-300 flex items-center gap-2">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+      </svg>
+      <span>저장 완료!</span>
+    </div>
+
+    <!-- 프로필 이미지 섹션 -->
+    <section class="mb-12">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-1 h-6 bg-orange-500 rounded-full"></div>
+        <h2 class="text-xl font-bold">프로필 이미지</h2>
+        <span class="text-xs text-gray-500 bg-dark-800 px-2 py-1 rounded">히어로 섹션</span>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- 히어로 프로필 -->
+        <div class="image-card" data-key="hero-profile" data-default="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&h=600&fit=crop&crop=face">
+          <div class="bg-dark-900 border border-dark-700 rounded-xl overflow-hidden hover:border-dark-600 transition-colors">
+            <div class="p-4 border-b border-dark-700 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-sm">히어로 프로필 사진</h3>
+                <p class="text-xs text-gray-500 mt-0.5">권장: 500x600px (세로 비율)</p>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="resetImage('hero-profile')" class="text-xs px-3 py-1.5 text-gray-400 hover:text-red-400 border border-dark-600 rounded-lg transition-colors" title="기본 이미지로 되돌리기">
+                  초기화
+                </button>
+              </div>
+            </div>
+            <div class="drop-zone relative cursor-pointer group" onclick="this.querySelector('input').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'hero-profile')">
+              <input type="file" accept="image/*" class="hidden" onchange="handleFileSelect(event, 'hero-profile')" />
+              <img class="preview-img w-full h-64 object-cover" />
+              <div class="absolute inset-0 bg-dark-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
+                <svg class="w-10 h-10 text-orange-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <p class="text-sm text-white font-medium">클릭 또는 드래그하여 교체</p>
+                <p class="text-xs text-gray-400 mt-1">JPG, PNG, WebP 지원</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 소개 섹션 사진 -->
+        <div class="image-card" data-key="about-photo" data-default="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600&h=500&fit=crop">
+          <div class="bg-dark-900 border border-dark-700 rounded-xl overflow-hidden hover:border-dark-600 transition-colors">
+            <div class="p-4 border-b border-dark-700 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-sm">소개 섹션 사진</h3>
+                <p class="text-xs text-gray-500 mt-0.5">권장: 600x500px</p>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="resetImage('about-photo')" class="text-xs px-3 py-1.5 text-gray-400 hover:text-red-400 border border-dark-600 rounded-lg transition-colors">
+                  초기화
+                </button>
+              </div>
+            </div>
+            <div class="drop-zone relative cursor-pointer group" onclick="this.querySelector('input').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'about-photo')">
+              <input type="file" accept="image/*" class="hidden" onchange="handleFileSelect(event, 'about-photo')" />
+              <img class="preview-img w-full h-64 object-cover" />
+              <div class="absolute inset-0 bg-dark-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
+                <svg class="w-10 h-10 text-orange-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <p class="text-sm text-white font-medium">클릭 또는 드래그하여 교체</p>
+                <p class="text-xs text-gray-400 mt-1">JPG, PNG, WebP 지원</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 포트폴리오 이미지 섹션 -->
+    <section>
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-1 h-6 bg-orange-500 rounded-full"></div>
+        <h2 class="text-xl font-bold">포트폴리오 이미지</h2>
+        <span class="text-xs text-gray-500 bg-dark-800 px-2 py-1 rounded">6개 프로젝트</span>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolio-grid">
+
+        <!-- 포트폴리오 1 -->
+        <div class="image-card" data-key="portfolio-1" data-default="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop">
+          <div class="bg-dark-900 border border-dark-700 rounded-xl overflow-hidden hover:border-dark-600 transition-colors">
+            <div class="p-4 border-b border-dark-700 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-sm">이커머스 플랫폼</h3>
+                <p class="text-xs text-gray-500 mt-0.5">권장: 600x400px</p>
+              </div>
+              <button onclick="resetImage('portfolio-1')" class="text-xs px-3 py-1.5 text-gray-400 hover:text-red-400 border border-dark-600 rounded-lg transition-colors">
+                초기화
+              </button>
+            </div>
+            <div class="drop-zone relative cursor-pointer group" onclick="this.querySelector('input').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'portfolio-1')">
+              <input type="file" accept="image/*" class="hidden" onchange="handleFileSelect(event, 'portfolio-1')" />
+              <img class="preview-img w-full h-44 object-cover" />
+              <div class="absolute inset-0 bg-dark-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
+                <svg class="w-8 h-8 text-orange-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <p class="text-sm text-white font-medium">클릭 또는 드래그</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 포트폴리오 2 -->
+        <div class="image-card" data-key="portfolio-2" data-default="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop">
+          <div class="bg-dark-900 border border-dark-700 rounded-xl overflow-hidden hover:border-dark-600 transition-colors">
+            <div class="p-4 border-b border-dark-700 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-sm">마케팅 대시보드</h3>
+                <p class="text-xs text-gray-500 mt-0.5">권장: 600x400px</p>
+              </div>
+              <button onclick="resetImage('portfolio-2')" class="text-xs px-3 py-1.5 text-gray-400 hover:text-red-400 border border-dark-600 rounded-lg transition-colors">
+                초기화
+              </button>
+            </div>
+            <div class="drop-zone relative cursor-pointer group" onclick="this.querySelector('input').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'portfolio-2')">
+              <input type="file" accept="image/*" class="hidden" onchange="handleFileSelect(event, 'portfolio-2')" />
+              <img class="preview-img w-full h-44 object-cover" />
+              <div class="absolute inset-0 bg-dark-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
+                <svg class="w-8 h-8 text-orange-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <p class="text-sm text-white font-medium">클릭 또는 드래그</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 포트폴리오 3 -->
+        <div class="image-card" data-key="portfolio-3" data-default="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop">
+          <div class="bg-dark-900 border border-dark-700 rounded-xl overflow-hidden hover:border-dark-600 transition-colors">
+            <div class="p-4 border-b border-dark-700 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-sm">브랜드 웹사이트</h3>
+                <p class="text-xs text-gray-500 mt-0.5">권장: 600x400px</p>
+              </div>
+              <button onclick="resetImage('portfolio-3')" class="text-xs px-3 py-1.5 text-gray-400 hover:text-red-400 border border-dark-600 rounded-lg transition-colors">
+                초기화
+              </button>
+            </div>
+            <div class="drop-zone relative cursor-pointer group" onclick="this.querySelector('input').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'portfolio-3')">
+              <input type="file" accept="image/*" class="hidden" onchange="handleFileSelect(event, 'portfolio-3')" />
+              <img class="preview-img w-full h-44 object-cover" />
+              <div class="absolute inset-0 bg-dark-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
+                <svg class="w-8 h-8 text-orange-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <p class="text-sm text-white font-medium">클릭 또는 드래그</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 포트폴리오 4 -->
+        <div class="image-card" data-key="portfolio-4" data-default="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=400&fit=crop">
+          <div class="bg-dark-900 border border-dark-700 rounded-xl overflow-hidden hover:border-dark-600 transition-colors">
+            <div class="p-4 border-b border-dark-700 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-sm">상품 관리 시스템</h3>
+                <p class="text-xs text-gray-500 mt-0.5">권장: 600x400px</p>
+              </div>
+              <button onclick="resetImage('portfolio-4')" class="text-xs px-3 py-1.5 text-gray-400 hover:text-red-400 border border-dark-600 rounded-lg transition-colors">
+                초기화
+              </button>
+            </div>
+            <div class="drop-zone relative cursor-pointer group" onclick="this.querySelector('input').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'portfolio-4')">
+              <input type="file" accept="image/*" class="hidden" onchange="handleFileSelect(event, 'portfolio-4')" />
+              <img class="preview-img w-full h-44 object-cover" />
+              <div class="absolute inset-0 bg-dark-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
+                <svg class="w-8 h-8 text-orange-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <p class="text-sm text-white font-medium">클릭 또는 드래그</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 포트폴리오 5 -->
+        <div class="image-card" data-key="portfolio-5" data-default="https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=600&h=400&fit=crop">
+          <div class="bg-dark-900 border border-dark-700 rounded-xl overflow-hidden hover:border-dark-600 transition-colors">
+            <div class="p-4 border-b border-dark-700 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-sm">소셜 마케팅</h3>
+                <p class="text-xs text-gray-500 mt-0.5">권장: 600x400px</p>
+              </div>
+              <button onclick="resetImage('portfolio-5')" class="text-xs px-3 py-1.5 text-gray-400 hover:text-red-400 border border-dark-600 rounded-lg transition-colors">
+                초기화
+              </button>
+            </div>
+            <div class="drop-zone relative cursor-pointer group" onclick="this.querySelector('input').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'portfolio-5')">
+              <input type="file" accept="image/*" class="hidden" onchange="handleFileSelect(event, 'portfolio-5')" />
+              <img class="preview-img w-full h-44 object-cover" />
+              <div class="absolute inset-0 bg-dark-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
+                <svg class="w-8 h-8 text-orange-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <p class="text-sm text-white font-medium">클릭 또는 드래그</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 포트폴리오 6 -->
+        <div class="image-card" data-key="portfolio-6" data-default="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600&h=400&fit=crop">
+          <div class="bg-dark-900 border border-dark-700 rounded-xl overflow-hidden hover:border-dark-600 transition-colors">
+            <div class="p-4 border-b border-dark-700 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-sm">데이터 분석</h3>
+                <p class="text-xs text-gray-500 mt-0.5">권장: 600x400px</p>
+              </div>
+              <button onclick="resetImage('portfolio-6')" class="text-xs px-3 py-1.5 text-gray-400 hover:text-red-400 border border-dark-600 rounded-lg transition-colors">
+                초기화
+              </button>
+            </div>
+            <div class="drop-zone relative cursor-pointer group" onclick="this.querySelector('input').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'portfolio-6')">
+              <input type="file" accept="image/*" class="hidden" onchange="handleFileSelect(event, 'portfolio-6')" />
+              <img class="preview-img w-full h-44 object-cover" />
+              <div class="absolute inset-0 bg-dark-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
+                <svg class="w-8 h-8 text-orange-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <p class="text-sm text-white font-medium">클릭 또는 드래그</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 저장 용량 표시 -->
+    <div class="mt-12 p-4 bg-dark-900 border border-dark-700 rounded-xl">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm text-gray-400">저장 용량 사용</span>
+        <span id="storage-info" class="text-sm text-gray-500">계산 중...</span>
+      </div>
+      <div class="w-full h-2 bg-dark-700 rounded-full overflow-hidden">
+        <div id="storage-bar" class="h-full bg-orange-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+      <p class="text-xs text-gray-600 mt-2">이미지는 브라우저 localStorage에 저장됩니다. 같은 브라우저에서만 적용됩니다.</p>
+    </div>
+
+  </main>
+
+  <script>
+    // === 이미지 키와 index.html에서의 data-image-key 매핑 ===
+    const IMAGE_KEYS = [
+      'hero-profile',
+      'about-photo',
+      'portfolio-1',
+      'portfolio-2',
+      'portfolio-3',
+      'portfolio-4',
+      'portfolio-5',
+      'portfolio-6'
+    ];
+
+    const STORAGE_PREFIX = 'site-img-';
+    const MAX_WIDTH = 1200;
+    const JPEG_QUALITY = 0.75;
+
+    // === 초기 로드: 저장된 이미지 또는 기본 이미지 표시 ===
+    function initPreviews() {
+      document.querySelectorAll('.image-card').forEach(card => {
+        const key = card.dataset.key;
+        const defaultSrc = card.dataset.default;
+        const img = card.querySelector('.preview-img');
+        const saved = localStorage.getItem(STORAGE_PREFIX + key);
+        img.src = saved || defaultSrc;
+      });
+      updateStorageInfo();
+    }
+
+    // === 파일 선택 핸들러 ===
+    function handleFileSelect(event, key) {
+      const file = event.target.files[0];
+      if (file) processAndSave(file, key);
+    }
+
+    // === 드래그 앤 드롭 ===
+    function handleDragOver(event) {
+      event.preventDefault();
+      event.currentTarget.classList.add('ring-2', 'ring-orange-500');
+    }
+
+    function handleDragLeave(event) {
+      event.preventDefault();
+      event.currentTarget.classList.remove('ring-2', 'ring-orange-500');
+    }
+
+    function handleDrop(event, key) {
+      event.preventDefault();
+      event.currentTarget.classList.remove('ring-2', 'ring-orange-500');
+      const file = event.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) {
+        processAndSave(file, key);
+      }
+    }
+
+    // === 이미지 압축 후 저장 ===
+    function processAndSave(file, key) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let w = img.width;
+          let h = img.height;
+
+          // 최대 너비 제한으로 리사이즈
+          if (w > MAX_WIDTH) {
+            h = Math.round(h * (MAX_WIDTH / w));
+            w = MAX_WIDTH;
+          }
+
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const dataUrl = canvas.toDataURL('image/jpeg', JPEG_QUALITY);
+
+          try {
+            localStorage.setItem(STORAGE_PREFIX + key, dataUrl);
+            // 미리보기 업데이트
+            const card = document.querySelector(`.image-card[data-key="${key}"]`);
+            card.querySelector('.preview-img').src = dataUrl;
+            showToast();
+            updateStorageInfo();
+          } catch (err) {
+            alert('저장 공간이 부족합니다. 다른 이미지를 먼저 삭제해주세요.');
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // === 개별 이미지 초기화 ===
+    function resetImage(key) {
+      localStorage.removeItem(STORAGE_PREFIX + key);
+      const card = document.querySelector(`.image-card[data-key="${key}"]`);
+      card.querySelector('.preview-img').src = card.dataset.default;
+      showToast();
+      updateStorageInfo();
+    }
+
+    // === 전체 초기화 ===
+    function resetAllImages() {
+      if (!confirm('모든 이미지를 기본값으로 되돌리시겠습니까?')) return;
+      IMAGE_KEYS.forEach(key => {
+        localStorage.removeItem(STORAGE_PREFIX + key);
+      });
+      initPreviews();
+      showToast();
+    }
+
+    // === 저장 완료 토스트 ===
+    function showToast() {
+      const toast = document.getElementById('save-toast');
+      toast.classList.remove('translate-x-full');
+      setTimeout(() => toast.classList.add('translate-x-full'), 2000);
+    }
+
+    // === 용량 표시 업데이트 ===
+    function updateStorageInfo() {
+      let totalBytes = 0;
+      IMAGE_KEYS.forEach(key => {
+        const data = localStorage.getItem(STORAGE_PREFIX + key);
+        if (data) totalBytes += data.length * 2; // UTF-16
+      });
+
+      const maxBytes = 5 * 1024 * 1024; // 5MB 추정
+      const usedMB = (totalBytes / 1024 / 1024).toFixed(1);
+      const percent = Math.min((totalBytes / maxBytes) * 100, 100);
+
+      document.getElementById('storage-info').textContent = `${usedMB}MB / ~5MB`;
+      const bar = document.getElementById('storage-bar');
+      bar.style.width = percent + '%';
+
+      if (percent > 80) {
+        bar.classList.remove('bg-orange-500');
+        bar.classList.add('bg-red-500');
+      } else {
+        bar.classList.remove('bg-red-500');
+        bar.classList.add('bg-orange-500');
+      }
+    }
+
+    // 초기화
+    initPreviews();
+  </script>
+
+</body>
+</html>

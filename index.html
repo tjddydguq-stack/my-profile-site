@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>성용협 | 이커머스 회사 대표</title>
+  <meta name="description" content="이커머스 9년차 셀러 온라인협객 성용협의 포트폴리오 사이트" />
+
+  <!-- Tailwind CSS v4 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Pretendard 한국어 폰트 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+
+  <style type="text/tailwindcss">
+    @theme {
+      --color-orange-500: #FF6B00;
+      --color-orange-600: #E55D00;
+      --color-orange-700: #CC5200;
+      --color-dark-950: #0A0A0A;
+      --color-dark-900: #111111;
+      --color-dark-800: #1A1A1A;
+      --color-dark-700: #222222;
+      --color-dark-600: #2A2A2A;
+      --color-dark-500: #333333;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes countUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes drawLine {
+      from { width: 0; }
+      to   { width: var(--bar-width); }
+    }
+
+    .animate-fade-in-up {
+      animation: fadeInUp 0.7s ease-out forwards;
+    }
+
+    .animate-fade-in-left {
+      animation: fadeInLeft 0.7s ease-out forwards;
+    }
+
+    .animate-fade-in-right {
+      animation: fadeInRight 0.7s ease-out forwards;
+    }
+
+    .skill-bar-fill {
+      animation: drawLine 1.2s ease-out forwards;
+    }
+
+    /* 기하학적 선 장식 */
+    .geometric-lines {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .geometric-lines::before,
+    .geometric-lines::after {
+      content: '';
+      position: absolute;
+      border: 1px solid rgba(255, 107, 0, 0.15);
+    }
+
+    .geometric-lines::before {
+      width: 300px;
+      height: 300px;
+      top: -50px;
+      right: -50px;
+      transform: rotate(45deg);
+    }
+
+    .geometric-lines::after {
+      width: 200px;
+      height: 200px;
+      bottom: -30px;
+      right: 50px;
+      transform: rotate(30deg);
+    }
+  </style>
+</head>
+<body class="bg-dark-950 text-white" style="font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-dark-950/90 backdrop-blur-md transition-all duration-300" id="header">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- 로고 -->
+      <a href="#hero" class="flex items-center gap-2">
+        <span class="text-2xl font-extrabold text-white">온라인<span class="text-orange-500">협객</span></span>
+      </a>
+
+      <!-- 데스크톱 네비게이션 -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#about" class="nav-link text-sm font-medium text-gray-400 hover:text-orange-500 transition-colors duration-300">소개</a>
+        <a href="#skills" class="nav-link text-sm font-medium text-gray-400 hover:text-orange-500 transition-colors duration-300">서비스</a>
+        <a href="#portfolio" class="nav-link text-sm font-medium text-gray-400 hover:text-orange-500 transition-colors duration-300">포트폴리오</a>
+        <a href="#contact" class="nav-link text-sm font-medium text-gray-400 hover:text-orange-500 transition-colors duration-300">연락처</a>
+        <a href="mailto:ceo@ludadream.com"
+           class="px-6 py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold rounded transition-colors duration-300">
+          Hire Me!
+        </a>
+      </div>
+
+      <!-- 모바일 메뉴 버튼 -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-400 hover:text-white transition-colors" aria-label="메뉴">
+        <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- 모바일 드롭다운 메뉴 -->
+    <div id="mobile-menu" class="md:hidden hidden bg-dark-900 border-t border-dark-700 px-4 pb-4">
+      <a href="#about" class="block py-3 text-sm font-medium text-gray-400 hover:text-orange-500 transition-colors">소개</a>
+      <a href="#skills" class="block py-3 text-sm font-medium text-gray-400 hover:text-orange-500 transition-colors">서비스</a>
+      <a href="#portfolio" class="block py-3 text-sm font-medium text-gray-400 hover:text-orange-500 transition-colors">포트폴리오</a>
+      <a href="#contact" class="block py-3 text-sm font-medium text-gray-400 hover:text-orange-500 transition-colors">연락처</a>
+      <a href="mailto:ceo@ludadream.com" class="inline-block mt-2 px-6 py-2.5 bg-orange-500 text-white text-sm font-semibold rounded">Hire Me!</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+    <!-- 배경 장식 -->
+    <div class="absolute top-0 right-0 w-1/2 h-full bg-dark-900 hidden lg:block"></div>
+    <div class="geometric-lines"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-20">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+        <!-- 텍스트 -->
+        <div class="text-center lg:text-left z-10">
+          <div class="inline-block px-4 py-2 border border-orange-500 text-orange-500 text-sm font-medium mb-6">
+            Hello, I am
+          </div>
+          <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-tight mb-4 tracking-tight">
+            성용협
+          </h1>
+          <p class="text-lg sm:text-xl text-gray-400 mb-8 leading-relaxed max-w-lg mx-auto lg:mx-0">
+            이커머스 9년차 셀러 온라인협객.<br/>
+            이커머스 회사 대표.
+          </p>
+          <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+            <a href="#contact"
+               class="px-8 py-3.5 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded transition-all duration-300 hover:shadow-lg hover:shadow-orange-500/25">
+              연락하기
+            </a>
+            <a href="#portfolio"
+               class="px-8 py-3.5 border border-white/30 text-white font-semibold rounded hover:bg-white/10 transition-all duration-300">
+              My Work
+            </a>
+          </div>
+        </div>
+
+        <!-- 프로필 이미지 영역 -->
+        <div class="relative flex justify-center lg:justify-end z-10">
+          <div class="relative">
+            <!--
+              ============================================
+              [프로필 사진] 아래 src를 교체하세요
+              권장 사이즈: 500x600px 이상, 세로 비율
+              ============================================
+            -->
+            <img
+              data-image-key="hero-profile"
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&h=600&fit=crop&crop=face"
+              alt="성용협 프로필 사진"
+              class="w-80 sm:w-96 h-[28rem] sm:h-[32rem] object-cover rounded-sm grayscale hover:grayscale-0 transition-all duration-700"
+            />
+            <!-- 하단 스크롤 인디케이터 -->
+            <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-8 h-8 border-2 border-orange-500 rounded-full flex items-center justify-center">
+              <div class="w-1.5 h-1.5 bg-orange-500 rounded-full animate-bounce"></div>
+            </div>
+            <!-- 기하학적 장식 라인 -->
+            <div class="absolute -top-8 -left-8 w-32 h-32 border border-orange-500/20 rotate-45 pointer-events-none"></div>
+            <div class="absolute -bottom-8 -right-8 w-24 h-24 border border-orange-500/20 rotate-12 pointer-events-none"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 소개 (ABOUT) ==================== -->
+  <section id="about" class="py-24 sm:py-32 bg-dark-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+        <!-- 왼쪽: 사진 + 경력 배지 -->
+        <div class="relative" data-animate="left">
+          <!--
+            ============================================
+            [소개 사진] 아래 src를 교체하세요
+            권장 사이즈: 600x500px 이상
+            ============================================
+          -->
+          <img
+            data-image-key="about-photo"
+            src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600&h=500&fit=crop"
+            alt="작업 중인 모습"
+            class="w-full h-[24rem] sm:h-[28rem] object-cover rounded-sm"
+          />
+          <!-- 경력 배지 -->
+          <div class="absolute bottom-6 left-6 bg-dark-950/90 backdrop-blur-sm px-6 py-4 rounded-sm">
+            <div class="flex items-end gap-1 mb-1">
+              <span class="text-4xl font-extrabold text-orange-500">09</span>
+            </div>
+            <p class="text-sm text-gray-300 font-medium">Years of<br/>Experience</p>
+          </div>
+        </div>
+
+        <!-- 오른쪽: 텍스트 + 스킬 바 -->
+        <div data-animate="right">
+          <h2 class="text-3xl sm:text-4xl font-extrabold mb-6">
+            나의 이야기,<br/>
+            <span class="text-orange-500">온라인협객의 여정!</span>
+          </h2>
+          <p class="text-gray-400 leading-relaxed mb-8">
+            저는 이커머스 9년차 셀러 온라인협객 입니다.
+            9년간 이커머스 시장에서 셀러로 활동하며 축적한 경험을 바탕으로,
+            현재 이커머스 회사의 대표로서 비즈니스를 이끌고 있습니다.
+            온라인 시장의 트렌드를 읽고, 고객에게 최고의 가치를 전달하는 것을 목표로 합니다.
+          </p>
+
+          <!-- 스킬 프로그레스 바 -->
+          <div class="space-y-5 mb-8">
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-semibold text-white">이커머스 운영</span>
+                <span class="text-sm text-orange-500 font-semibold">95%</span>
+              </div>
+              <div class="w-full h-1.5 bg-dark-600 rounded-full overflow-hidden">
+                <div class="h-full bg-orange-500 rounded-full skill-bar-fill" style="--bar-width: 95%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-semibold text-white">HTML / CSS</span>
+                <span class="text-sm text-orange-500 font-semibold">85%</span>
+              </div>
+              <div class="w-full h-1.5 bg-dark-600 rounded-full overflow-hidden">
+                <div class="h-full bg-orange-500 rounded-full skill-bar-fill" style="--bar-width: 85%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-semibold text-white">JavaScript</span>
+                <span class="text-sm text-orange-500 font-semibold">75%</span>
+              </div>
+              <div class="w-full h-1.5 bg-dark-600 rounded-full overflow-hidden">
+                <div class="h-full bg-orange-500 rounded-full skill-bar-fill" style="--bar-width: 75%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-semibold text-white">마케팅 전략</span>
+                <span class="text-sm text-orange-500 font-semibold">90%</span>
+              </div>
+              <div class="w-full h-1.5 bg-dark-600 rounded-full overflow-hidden">
+                <div class="h-full bg-orange-500 rounded-full skill-bar-fill" style="--bar-width: 90%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-4">
+            <a href="mailto:ceo@ludadream.com"
+               class="px-8 py-3.5 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded transition-all duration-300">
+              Hire Me!
+            </a>
+            <a href="#contact"
+               class="px-8 py-3.5 border border-white/30 text-white font-semibold rounded hover:bg-white/10 transition-all duration-300">
+              About Me
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 통계 (STATS) ==================== -->
+  <section class="py-16 bg-dark-800 border-y border-dark-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8" data-animate="up">
+
+        <div class="text-center">
+          <div class="text-4xl sm:text-5xl font-extrabold mb-2">
+            <span class="text-white counter" data-target="50">0</span><span class="text-orange-500">+</span>
+          </div>
+          <p class="text-sm text-gray-400 font-medium">고객사</p>
+        </div>
+
+        <div class="text-center">
+          <div class="text-4xl sm:text-5xl font-extrabold mb-2">
+            <span class="bg-orange-500 text-white px-3 py-1 rounded counter" data-target="68">0</span>
+          </div>
+          <p class="text-sm text-gray-400 font-medium">프로젝트</p>
+        </div>
+
+        <div class="text-center">
+          <div class="text-4xl sm:text-5xl font-extrabold mb-2">
+            <span class="text-white counter" data-target="30">0</span>
+          </div>
+          <p class="text-sm text-gray-400 font-medium">수상 이력</p>
+        </div>
+
+        <div class="text-center">
+          <div class="text-4xl sm:text-5xl font-extrabold mb-2">
+            <span class="text-white counter" data-target="9">0</span><span class="text-orange-500">+</span>
+          </div>
+          <p class="text-sm text-gray-400 font-medium">년 경력</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 포트폴리오 (PORTFOLIO) ==================== -->
+  <section id="portfolio" class="py-24 sm:py-32 bg-dark-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-16" data-animate="up">
+        <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">
+          My <span class="text-orange-500">Portfolio</span>
+        </h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">
+          이커머스 비즈니스와 웹 개발 분야에서 진행한 주요 프로젝트들입니다.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-animate="up">
+
+        <!-- 프로젝트 카드 1 -->
+        <article class="group relative overflow-hidden rounded-sm cursor-pointer">
+          <!--
+            ============================================
+            [포트폴리오 이미지 1] 아래 src를 교체하세요
+            권장 사이즈: 600x400px
+            ============================================
+          -->
+          <img
+            data-image-key="portfolio-1"
+            src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop"
+            alt="이커머스 플랫폼 프로젝트"
+            class="w-full aspect-[4/3] object-cover group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-950/90 via-dark-950/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+            <h3 class="text-lg font-bold text-white mb-1">이커머스 플랫폼</h3>
+            <p class="text-sm text-gray-300">온라인 쇼핑몰 구축 및 운영</p>
+            <div class="flex gap-2 mt-3">
+              <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-500 rounded font-medium">HTML</span>
+              <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-500 rounded font-medium">CSS</span>
+              <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-500 rounded font-medium">JS</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 프로젝트 카드 2 -->
+        <article class="group relative overflow-hidden rounded-sm cursor-pointer">
+          <!--
+            ============================================
+            [포트폴리오 이미지 2] 아래 src를 교체하세요
+            권장 사이즈: 600x400px
+            ============================================
+          -->
+          <img
+            data-image-key="portfolio-2"
+            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop"
+            alt="마케팅 대시보드 프로젝트"
+            class="w-full aspect-[4/3] object-cover group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-950/90 via-dark-950/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+            <h3 class="text-lg font-bold text-white mb-1">마케팅 대시보드</h3>
+            <p class="text-sm text-gray-300">매출 분석 및 성과 추적</p>
+            <div class="flex gap-2 mt-3">
+              <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-500 rounded font-medium">HTML</span>
+              <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-500 rounded font-medium">CSS</span>
+              <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-500 rounded font-medium">JS</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 프로젝트 카드 3 -->
+        <article class="group relative overflow-hidden rounded-sm cursor-pointer">
+          <!--
+            ============================================
+            [포트폴리오 이미지 3] 아래 src를 교체하세요
+            권장 사이즈: 600x400px
+            ============================================
+          -->
+          <img
+            data-image-key="portfolio-3"
+            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop"
+            alt="브랜드 웹사이트 프로젝트"
+            class="w-full aspect-[4/3] object-cover group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-950/90 via-dark-950/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+            <h3 class="text-lg font-bold text-white mb-1">브랜드 웹사이트</h3>
+            <p class="text-sm text-gray-300">루다드림 공식 사이트 디자인</p>
+            <div class="flex gap-2 mt-3">
+              <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-500 rounded font-medium">HTML</span>
+              <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-500 rounded font-medium">CSS</span>
+              <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-500 rounded font-medium">JS</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 프로젝트 카드 4 -->
+        <article class="group relative overflow-hidden rounded-sm cursor-pointer">
+          <!--
+            ============================================
+            [포트폴리오 이미지 4] 아래 src를 교체하세요
+            권장 사이즈: 600x400px
+            ============================================
+          -->
+          <img
+            data-image-key="portfolio-4"
+            src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=400&fit=crop"
+            alt="상품 관리 시스템"
+            class="w-full aspect-[4/3] object-cover group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-950/90 via-dark-950/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+            <h3 class="text-lg font-bold text-white mb-1">상품 관리 시스템</h3>
+            <p class="text-sm text-gray-300">재고 및 주문 통합 관리</p>
+            <div class="flex gap-2 mt-3">
+              <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-500 rounded font-medium">HTML</span>
+              <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-500 rounded font-medium">CSS</span>
+              <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-500 rounded font-medium">JS</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 프로젝트 카드 5 -->
+        <article class="group relative overflow-hidden rounded-sm cursor-pointer">
+          <!--
+            ============================================
+            [포트폴리오 이미지 5] 아래 src를 교체하세요
+            권장 사이즈: 600x400px
+            ============================================
+          -->
+          <img
+            data-image-key="portfolio-5"
+            src="https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=600&h=400&fit=crop"
+            alt="소셜 마케팅 캠페인"
+            class="w-full aspect-[4/3] object-cover group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-950/90 via-dark-950/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+            <h3 class="text-lg font-bold text-white mb-1">소셜 마케팅</h3>
+            <p class="text-sm text-gray-300">SNS 마케팅 캠페인 기획</p>
+            <div class="flex gap-2 mt-3">
+              <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-500 rounded font-medium">기획</span>
+              <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-500 rounded font-medium">마케팅</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 프로젝트 카드 6 -->
+        <article class="group relative overflow-hidden rounded-sm cursor-pointer">
+          <!--
+            ============================================
+            [포트폴리오 이미지 6] 아래 src를 교체하세요
+            권장 사이즈: 600x400px
+            ============================================
+          -->
+          <img
+            data-image-key="portfolio-6"
+            src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600&h=400&fit=crop"
+            alt="데이터 분석 프로젝트"
+            class="w-full aspect-[4/3] object-cover group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-950/90 via-dark-950/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+            <h3 class="text-lg font-bold text-white mb-1">데이터 분석</h3>
+            <p class="text-sm text-gray-300">고객 행동 데이터 분석 시스템</p>
+            <div class="flex gap-2 mt-3">
+              <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-500 rounded font-medium">분석</span>
+              <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-500 rounded font-medium">JS</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 서비스 (SERVICES) ==================== -->
+  <section id="skills" class="py-24 sm:py-32 bg-dark-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-16" data-animate="up">
+        <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">
+          My <span class="text-orange-500">Services</span>
+        </h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">
+          이커머스 비즈니스 운영부터 웹 개발까지, 다양한 분야의 전문 서비스를 제공합니다.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-animate="up">
+
+        <!-- 서비스 1 -->
+        <div class="bg-dark-800 border border-dark-700 rounded-sm p-8 hover:border-orange-500/50 hover:-translate-y-1 transition-all duration-300 group">
+          <div class="w-14 h-14 bg-orange-500/10 rounded-sm flex items-center justify-center mb-6 group-hover:bg-orange-500/20 transition-colors">
+            <svg class="w-7 h-7 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">이커머스 컨설팅</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            9년간의 온라인 판매 경험을 바탕으로 이커머스 사업 전략 수립 및 운영 최적화 컨설팅을 제공합니다.
+          </p>
+        </div>
+
+        <!-- 서비스 2 -->
+        <div class="bg-dark-800 border border-dark-700 rounded-sm p-8 hover:border-orange-500/50 hover:-translate-y-1 transition-all duration-300 group">
+          <div class="w-14 h-14 bg-orange-500/10 rounded-sm flex items-center justify-center mb-6 group-hover:bg-orange-500/20 transition-colors">
+            <svg class="w-7 h-7 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">웹 개발</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            HTML, CSS, JavaScript를 활용한 반응형 웹사이트 개발. 모던하고 사용자 친화적인 UI/UX를 구현합니다.
+          </p>
+        </div>
+
+        <!-- 서비스 3 -->
+        <div class="bg-dark-800 border border-dark-700 rounded-sm p-8 hover:border-orange-500/50 hover:-translate-y-1 transition-all duration-300 group">
+          <div class="w-14 h-14 bg-orange-500/10 rounded-sm flex items-center justify-center mb-6 group-hover:bg-orange-500/20 transition-colors">
+            <svg class="w-7 h-7 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">디지털 마케팅</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            데이터 기반의 디지털 마케팅 전략 수립. SNS, 검색 광고, 콘텐츠 마케팅을 통한 매출 극대화를 지원합니다.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA 배너 ==================== -->
+  <section class="relative py-20 bg-orange-500 overflow-hidden">
+    <!-- 장식 -->
+    <div class="absolute top-0 right-0 w-64 h-64 bg-orange-600 rounded-full -translate-y-1/2 translate-x-1/2 opacity-50"></div>
+    <div class="absolute bottom-0 left-0 w-48 h-48 bg-orange-600 rounded-full translate-y-1/2 -translate-x-1/2 opacity-50"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">
+        협업이 가능합니다
+      </h2>
+      <p class="text-white/80 mb-8 max-w-xl mx-auto">
+        이커머스 비즈니스 또는 웹 프로젝트에 대해 함께 이야기 나눠보세요.
+      </p>
+      <a href="mailto:ceo@ludadream.com"
+         class="inline-block px-10 py-4 bg-dark-950 hover:bg-dark-900 text-white font-semibold rounded transition-all duration-300 hover:shadow-2xl">
+        연락하기
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== 연락처 (CONTACT) ==================== -->
+  <section id="contact" class="py-24 sm:py-32 bg-dark-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-16" data-animate="up">
+        <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">
+          Contact <span class="text-orange-500">Me</span>
+        </h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">
+          비즈니스 문의나 협업 제안을 환영합니다. 아래 양식을 통해 연락해주세요.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12" data-animate="up">
+
+        <!-- 연락처 정보 -->
+        <div class="space-y-8">
+          <div class="flex items-start gap-5">
+            <div class="w-14 h-14 bg-orange-500/10 rounded-sm flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold mb-1">이메일</h3>
+              <a href="mailto:ceo@ludadream.com" class="text-gray-400 hover:text-orange-500 transition-colors">ceo@ludadream.com</a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-5">
+            <div class="w-14 h-14 bg-orange-500/10 rounded-sm flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold mb-1">위치</h3>
+              <p class="text-gray-400">대한민국, 서울</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-5">
+            <div class="w-14 h-14 bg-orange-500/10 rounded-sm flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold mb-1">웹사이트</h3>
+              <p class="text-gray-400">ludadream.com</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 문의 폼 -->
+        <form class="space-y-5" onsubmit="event.preventDefault(); alert('메시지가 전송되었습니다! (데모)');">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <input type="text" placeholder="이름" required
+                   class="w-full px-5 py-4 bg-dark-800 border border-dark-700 rounded-sm text-white placeholder-gray-500 focus:outline-none focus:border-orange-500 transition-colors" />
+            <input type="email" placeholder="이메일" required
+                   class="w-full px-5 py-4 bg-dark-800 border border-dark-700 rounded-sm text-white placeholder-gray-500 focus:outline-none focus:border-orange-500 transition-colors" />
+          </div>
+          <input type="text" placeholder="제목"
+                 class="w-full px-5 py-4 bg-dark-800 border border-dark-700 rounded-sm text-white placeholder-gray-500 focus:outline-none focus:border-orange-500 transition-colors" />
+          <textarea rows="5" placeholder="메시지를 입력하세요" required
+                    class="w-full px-5 py-4 bg-dark-800 border border-dark-700 rounded-sm text-white placeholder-gray-500 focus:outline-none focus:border-orange-500 transition-colors resize-none"></textarea>
+          <button type="submit"
+                  class="px-10 py-4 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded transition-all duration-300 hover:shadow-lg hover:shadow-orange-500/25">
+            메시지 보내기
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 푸터 (FOOTER) ==================== -->
+  <footer class="py-8 bg-dark-900 border-t border-dark-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-gray-500">
+          &copy; 2026 성용협. All rights reserved.
+        </p>
+        <div class="flex items-center gap-6">
+          <a href="#hero" class="text-sm text-gray-500 hover:text-orange-500 transition-colors">홈</a>
+          <a href="#about" class="text-sm text-gray-500 hover:text-orange-500 transition-colors">소개</a>
+          <a href="#portfolio" class="text-sm text-gray-500 hover:text-orange-500 transition-colors">포트폴리오</a>
+          <a href="#contact" class="text-sm text-gray-500 hover:text-orange-500 transition-colors">연락처</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JavaScript ==================== -->
+  <script>
+    // === 어드민에서 업로드한 이미지 로드 ===
+    document.querySelectorAll('[data-image-key]').forEach(img => {
+      const saved = localStorage.getItem('site-img-' + img.dataset.imageKey);
+      if (saved) img.src = saved;
+    });
+
+    // === 모바일 메뉴 ===
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconHamburger = document.getElementById('icon-hamburger');
+    const iconClose = document.getElementById('icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconHamburger.classList.toggle('hidden', !isOpen);
+      iconClose.classList.toggle('hidden', isOpen);
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconHamburger.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // === 헤더 스크롤 효과 ===
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('border-b', 'border-dark-700');
+      } else {
+        header.classList.remove('border-b', 'border-dark-700');
+      }
+    });
+
+    // === 스크롤 애니메이션 (Intersection Observer) ===
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const direction = entry.target.dataset.animate;
+          if (direction === 'left') {
+            entry.target.classList.add('animate-fade-in-left');
+          } else if (direction === 'right') {
+            entry.target.classList.add('animate-fade-in-right');
+          } else {
+            entry.target.classList.add('animate-fade-in-up');
+          }
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('[data-animate]').forEach(el => {
+      el.style.opacity = '0';
+      observer.observe(el);
+    });
+
+    // === 숫자 카운터 애니메이션 ===
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counter = entry.target;
+          const target = parseInt(counter.dataset.target);
+          const duration = 2000;
+          const step = target / (duration / 16);
+          let current = 0;
+
+          const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+              counter.textContent = target;
+              clearInterval(timer);
+            } else {
+              counter.textContent = Math.floor(current);
+            }
+          }, 16);
+
+          counterObserver.unobserve(counter);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+    // === 네비게이션 활성 표시 ===
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.remove('text-orange-500');
+            link.classList.add('text-gray-400');
+            if (link.getAttribute('href') === '#' + entry.target.id) {
+              link.classList.remove('text-gray-400');
+              link.classList.add('text-orange-500');
+            }
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+
+    sections.forEach(section => navObserver.observe(section));
+
+    // === 스킬바 애니메이션 ===
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const bars = entry.target.querySelectorAll('.skill-bar-fill');
+          bars.forEach(bar => {
+            bar.style.width = bar.style.getPropertyValue('--bar-width');
+          });
+          barObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+      bar.style.width = '0';
+    });
+
+    const skillSection = document.getElementById('about');
+    if (skillSection) barObserver.observe(skillSection);
+  </script>
+
+</body>
+</html>
